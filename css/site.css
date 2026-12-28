@@ -42,7 +42,8 @@ nav a:hover,.set:hover{text-decoration:underline}
 /* The red piece: one on the page, always in sight */
 #piece{position:fixed;left:0;top:0;z-index:4;width:0;height:0;background:var(--piece);pointer-events:none;will-change:transform;transition:background-color .3s}
 #piece.lit{background:#D8404B}
-#scene:not(.has) #held,#scene:not(.has) #plank{visibility:hidden}
+#scene:not(.has) #held,#scene:not(.has):not(.past) #plank{visibility:hidden}
+#scene.past #plank{fill:var(--mass)}
 
 /* The journey: one stage that stays, words that pass beside it */
 .journey{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:clamp(24px,5vw,80px);padding:0 var(--gut)}
@@ -110,7 +111,7 @@ nav a:hover,.set:hover{text-decoration:underline}
 form{display:grid;gap:14px;justify-items:start}
 form label{font-size:clamp(24px,2.2vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.015em}
 textarea{width:100%;min-height:168px;border:2px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 var(--font);padding:16px;resize:vertical}
-footer{background:#1B1F22;color:#F1F2F0;--ink:#F1F2F0;--quiet:#B4BBBD;padding:32px var(--gut) 48px}
+footer{background:#1B1F22;color:#F1F2F0;--ink:#F1F2F0;--quiet:#B4BBBD;--piece:#D8404B;padding:32px var(--gut) 48px}
 footer .wrap{border-top:1px solid #7D878B;padding-top:28px;display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
 
 @media (max-width:860px){

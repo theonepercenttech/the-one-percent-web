@@ -111,23 +111,23 @@ let onStage = null, cur = null, stops = [], held = -1;
 const plan = () => {                         // where the piece stops, and how far down the page each stop lasts
   const vh = innerHeight, y0 = scrollY, doc = el => { const b = el.getBoundingClientRect(); return b.top + y0; };
   const J = document.querySelector('.journey').getBoundingClientRect(), S = document.querySelector('.stage').getBoundingClientRect(), K = $('kasar').getBoundingClientRect(), head = document.querySelector('header').offsetHeight || 60;
-  const list = [{ at: () => onStage, a: -1e9, b: J.bottom + y0 - head - S.height + .55 * vh, stage: true }];
+  const list = [{ at: () => onStage, a: -1e9, b: J.bottom + y0 - head - S.height + (S.height > .6 * vh ? .75 : .57) * vh, stage: true }];
   const spots = [...document.querySelectorAll('.slot, #panel, #card, #kasar, #end')];
   for (const el of spots) {
     if (el.id === 'kasar') { const a = K.top + y0 - head + .45 * vh; list.push({ at: inHand, a, b: Math.max(a, K.bottom + y0 - .45 * vh), scene: true }); continue; }
-        if (el.classList.contains('last-slot')) {                       // on a small screen the square scrolls away, so the piece moves on
+    if (el.classList.contains('last-slot')) {                       // on a small screen the square scrolls away, so the piece moves on
       const a = $('whole').getBoundingClientRect().top + y0 - head + .62 * vh;
       if (a < document.documentElement.scrollHeight - .45 * vh) list.push({ at: () => mid(el, 24, 8), a, b: 1e9, end: true, after: true });
       continue;
     }
     const y = el.id === 'end' ? doc($('whole')) : doc(el), before = list[list.length - 1];
     if (before.y !== undefined && y - before.y < 40) list.pop();    // side by side: only the last one is a stop
-    list.push({ at: el.id === 'end' ? inMark : el.id ? () => corner(el) : () => mid(el, 24, 8), y, a: y, b: y, end: el.id === 'end' });
+    list.push({ at: el.id === 'end' ? inMark : el.id ? () => corner(el) : () => mid(el, 24, 8), y, a: y, b: y, end: el.id === 'end', card: el.id === 'panel' || el.id === 'card' });
   }
   list.forEach((p, i) => {
     if (p.y === undefined) return;
     const up = p.y - list[i - 1].b, down = (list[i + 1] ? list[i + 1].a : p.y + 1e4) - p.y;
-    p.a0 = p.y - Math.min(.16 * vh, Math.max(0, up) * .3); p.b0 = p.end && list[i + 1] ? list[i + 1].a - .09 * vh : p.y + Math.min(.16 * vh, Math.max(0, down) * .3);
+    p.a0 = p.y - Math.min(.16 * vh, Math.max(0, up) * .3); p.b0 = p.end && list[i + 1] ? list[i + 1].a - .09 * vh : p.y + Math.min((p.card ? .38 : .16) * vh, Math.max(0, down) * (p.card ? .7 : .3));   // a card is read in the middle of the screen, so stay with it longer
   });
   list.forEach(p => { if (p.a0 !== undefined) { p.a = p.a0; p.b = p.b0; } });
   list[list.length - 1].b = 1e9;
@@ -152,6 +152,7 @@ const follow = dt => {
   }
   const lent = held >= 0 && !!stops[held].scene;                  // while Kasar has it, the drawing shows it
   scene.classList.toggle('has', lent);
+  scene.classList.toggle('past', stops.findIndex(s => s.scene) < i || !!A.scene && !lent && gone > 0);     // it moves on, and what it mended stays mended
   piece.style.opacity = lent ? 0 : 1;
   piece.classList.toggle('lit', !!(t > .5 ? B : A).end);
   piece.style.width = cur.w + 'px'; piece.style.height = cur.h + 'px';
