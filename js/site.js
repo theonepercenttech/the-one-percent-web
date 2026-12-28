@@ -5,25 +5,51 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 const atEnd = () => $('end').classList.contains('home');
 
-// ---- Sound: one tune, once, when the last piece goes in at the end. Off until someone turns it on
-const tune = new Audio('sound/close.mp3');
-tune.preload = 'none';
-let loud = false, played = false;
-const sing = () => {
+// ---- Sound: one tune, once, when the last piece goes in at the end. Off until someone turns it on.
+// Phones only let a page make sound after a tap, so the tap itself switches the speaker on and it stays ready for the end.
+const Speaker = window.AudioContext || window.webkitAudioContext;
+let speaker = null, tune = null, fetching = null, playing = null, loud = false, played = false;
+const say = on => { loud = on; $('sound').setAttribute('aria-pressed', on); };
+const unlock = () => {                       // call this inside a tap
+  if (!Speaker) return;
+  if (!speaker) {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}      // an iPhone on silent still plays what someone asked to hear
+    speaker = new Speaker();
+    const blip = speaker.createBufferSource();
+    blip.buffer = speaker.createBuffer(1, 1, 22050); blip.connect(speaker.destination); blip.start(0);
+  }
+  if (speaker.state !== 'running') { const p = speaker.resume(); if (p) p.catch(() => {}); }
+  if (!tune && !fetching) fetching = fetch('sound/close.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(b => new Promise((yes, no) => speaker.decodeAudioData(b, yes, no))).then(t => { tune = t; }).catch(() => {}).then(() => { fetching = null; });
+};
+const hush = () => { if (playing) { try { playing.stop(); } catch {} playing = null; } };
+const play = async () => {                   // true only when the tune has really started
+  if (!speaker) return false;
+  if (fetching) await fetching;
+  if (!tune) return false;
+  if (speaker.state !== 'running') await Promise.race([Promise.resolve(speaker.resume()).catch(() => {}), new Promise(r => setTimeout(r, 700))]);
+  if (speaker.state !== 'running') return false;
+  hush();
+  playing = speaker.createBufferSource(); playing.buffer = tune; playing.connect(speaker.destination); playing.start(0);
+  return true;
+};
+const sing = async () => {
   if (!loud || played) return;
-  played = true; tune.muted = false; tune.currentTime = 0;
-  const p = tune.play(); if (p) p.catch(() => { played = false; });
+  played = true;
+  if (!await play() && loud) { say(false); played = false; }          // never say the sound is on when the phone won't play it
 };
 $('sound').addEventListener('click', () => {
-  loud = !loud;
-  $('sound').setAttribute('aria-pressed', loud);
-  if (!loud) { tune.pause(); return; }
-  played = false;
-  if (atEnd()) { sing(); return; }
-  // Phones only allow sound that a tap has started, so start it silently now and it can play at the end.
-  tune.muted = true;
-  const p = tune.play(); if (p) p.then(() => { if (tune.muted) { tune.pause(); tune.currentTime = 0; tune.muted = false; } }).catch(() => {});
+  if (loud) { say(false); hush(); return; }
+  if (!Speaker) return;
+  unlock(); say(true); played = false;
+  if (atEnd()) sing();
 });
+$('hear').addEventListener('click', async () => {
+  played = true; unlock();
+  $('hear').textContent = await play() ? 'Hear it again' : 'It won’t play here. Try once more';
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
+document.addEventListener('click', () => { if (loud && speaker && speaker.state !== 'running') unlock(); });      // a call or another app can switch the speaker off
 
 // ---- Night: follows the device until someone chooses
 const dark = matchMedia('(prefers-color-scheme: dark)');

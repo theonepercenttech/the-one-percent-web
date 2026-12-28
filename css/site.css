@@ -107,6 +107,7 @@ nav a:hover,.set:hover{text-decoration:underline}
 .hello{background:#1B1F22;color:#F1F2F0;--ink:#F1F2F0;--paper:#262B2F;--quiet:#B4BBBD;--line:#7D878B;--on-ink:#1B1F22;--piece:#D8404B;--mass:#D3D7D4}
 .hello .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px clamp(32px,6vw,96px);align-items:center}
 .end{display:grid;gap:36px;justify-items:start}
+.hear{font:500 17px/1.3 var(--font);background:none;border:0;padding:10px 0;margin-top:-20px;min-height:44px;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .end svg{width:min(62vw,250px);height:auto;overflow:visible}
 form{display:grid;gap:14px;justify-items:start}
 form label{font-size:clamp(24px,2.2vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.015em}
