@@ -5,165 +5,119 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The One Percent</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="We build with AI and stay for the last bit, the part that makes a thing useful to the person it was made for. One percent better. Every day.">
-<meta property="og:title" content="The One Percent">
-<meta property="og:description" content="One percent better. Every day.">
+<meta name="description" content="We help you get one percent better every day. Tech people making apps and short lessons on AI, tech, money and habits.">
+<meta property="og:title" content="The One Percent. One percent better. Every day.">
+<meta property="og:description" content="We help you get one percent better every day. Tech people making apps and short lessons on AI, tech, money and habits.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/Archivo-site.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#DFE1DE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1B1F22" media="(prefers-color-scheme: dark)">
 <script>try{const t=localStorage.getItem('top-look');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header>
 <a class="logo" href="#main" aria-label="The One Percent, top of the page"><svg viewBox="0 0 108 108" aria-hidden="true"><path d="M0 8H76V32H100V108H0Z" fill="var(--ink)"/><rect x="84" width="24" height="24" fill="var(--piece)"/></svg><span>The One Percent</span></a>
 <nav aria-label="Main">
-<a class="far" href="#work">Work</a>
-<a class="far" href="#stories">Stories</a>
-<a class="far" href="#today">Today</a>
-<button type="button" class="set" id="sound" aria-pressed="false">Sound</button>
+<a class="far" href="#apps">Apps</a>
+<a class="far" href="#lessons">Lessons</a>
+<a class="far" href="#contact">Contact</a>
 <button type="button" class="set" id="night" aria-pressed="false">Night</button>
-<a href="#hello">Say hello</a>
 </nav>
 </header>
-
-<div id="piece" aria-hidden="true"></div>
-<main id="main">
-<section class="journey" aria-label="What we do">
-<div class="stage">
-<canvas id="tiles" role="img" aria-label="Ninety-nine dark tiles that form a square, then a clinic form, then rows of plants, then the word kind. Each is missing one red piece, which goes in as you read."></canvas>
-<button type="button" id="handle" aria-label="Put the red piece in"></button>
+<div id="piece" aria-hidden="true"><svg viewBox="-.5 -.5 1 1"><polygon/><polygon/><polygon/></svg></div>
+<main id="main" class="view">
+<section class="hero">
+<div class="words">
+<h1>We help you get one percent better every day.</h1>
+<p class="lead">We’re tech people. We make apps and short lessons that make everyday life a little easier.</p>
+<div class="act"><a class="btn" href="#apps">See what we make</a><a class="text" href="#contact">Say hello</a></div>
 </div>
-<div class="steps">
-<div class="step"><div>
-<h1><span>One percent better.</span> <span>Every day.</span></h1>
-<p class="lead">Most things get to nearly right and stop there. We build with AI, and we stay for the last bit: the part that makes a thing useful to the person it was made for.</p>
-<div class="act"><button type="button" class="btn" id="put">Put the last piece in</button><p id="count" aria-live="polite">Ninety-nine of a hundred.</p></div>
-</div></div>
-<div class="step"><div>
-<h2>A form, one question short</h2>
-<p class="lead">A clinic form can have every question right but one. If question five uses a word only doctors know, people stop at question five.</p>
-<p class="last">The last bit: ask it the way a good nurse would.</p>
-</div></div>
-<div class="step"><div>
-<h2>A field, one plant short</h2>
-<p class="lead">A watering plan can cover the whole field and still miss the corner the pump never reaches. The farmer has always known about that corner.</p>
-<p class="last">The last bit: ask the person who walks the field.</p>
-</div></div>
-<div class="step"><div>
-<h2>A word, one dot short</h2>
-<p class="lead">A lesson can mark every answer correctly and still leave a child feeling slow. One line, said gently, and the child tries again.</p>
-<p class="last">The last bit is often this one.</p>
-<p class="small">These are examples of how we think. They aren’t client work.</p>
-</div></div>
-</div>
+<div class="stage" role="img" aria-label="A hundred blocks, one of them red. They build a square, then steps, then a book, then a phone. The red one always lands last."><canvas id="blocks" data-stop></canvas></div>
+<button type="button" id="hum" aria-label="Play our sound"></button>
 </section>
 
-<section class="band msg" aria-labelledby="h-msg"><div class="wrap">
-<div>
-<h2 id="h-msg">The same message, finished</h2>
-<p class="lead" style="margin-top:18px">AI can write all four of these in a second. Knowing which one your mother needs is the last bit.</p>
-<fieldset><legend class="small" style="margin-bottom:12px">Pick a version</legend>
-<label><input type="radio" name="way" value="sent" id="w1" checked><span>As it was sent</span></label>
-<label><input type="radio" name="way" value="plain" id="w2"><span>In plain words</span></label>
-<label><input type="radio" name="way" value="marathi" id="w3"><span>In Marathi</span></label>
-<label><input type="radio" name="way" value="signal" id="w4"><span>For a bad signal</span></label>
-</fieldset>
+<section class="band" id="apps" aria-labelledby="h-apps">
+<h2 id="h-apps">Our apps</h2>
+<article class="app one">
+<div class="words">
+<p class="tag">Coming soon to Android</p>
+<h3>OneList</h3>
+<p class="lead">Everything you need to remember, in one place. To-dos, habits, groceries, birthdays and spending.</p>
+<p class="small">Try it: tick something off. This is a sketch of the app with made-up names.</p>
 </div>
-<div class="phone open" id="panel" aria-live="polite">
-<p class="bubble" id="bubble">Dear Patient, kindly be informed that your consultation dated 14/01 stands rescheduled owing to non-availability of the practitioner. You are requested to revert at the earliest.</p>
-<p id="why">Every word is correct. Try reading it on a crowded bus.</p>
-<p class="small">A made-up message, to show the difference.</p>
+<div class="show"><div class="phone side1" aria-hidden="true"><div class="scr">
+<div class="top"><div><p class="h">Upcoming</p><p class="s">6 planned</p></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/></svg></div>
+<p class="sec">Tomorrow</p><div class="row tk"><span class="tick"></span><div class="g"><p class="t">Book gas cylinder</p><p class="s">Home</p></div></div><p class="sec">Next 7 days</p><div class="row"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7.5h14V20zM4 20h16M5 16c2.3 1.6 4.7-1.6 7 0s4.7-1.6 7 0M12 12.5V9M12 6.5v-1"/></svg></span><div class="g"><p class="t">Arjun’s birthday</p><p class="s">turns 31 · Birthdays</p></div><span class="s">Sat</span></div><div class="row tk"><span class="tick"></span><div class="g"><p class="t">Dentist, 10 AM</p><p class="s">Health</p></div></div><p class="sec">Next 30 days</p><div class="row tk"><span class="tick"></span><div class="g"><p class="t">Pay the rent</p><p class="s">Monthly</p></div></div><div class="row tk"><span class="tick"></span><div class="g"><p class="t">Service the bike</p><p class="s">Home</p></div></div>
+<span class="fab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div class="tabs" aria-hidden="true"><span class="tab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Today<b class=n>5</b></span><span class="tab on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg>Upcoming</span><span class="tab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg>Lists</span></div></div></div><div class="phone live"><div class="scr">
+<div class="top"><div><p class="h">Today</p><p class="s" id="left" aria-live="polite">5 left</p></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/></svg></div>
+<p class="sec">Habits</p><div class="row hab"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.6 4.3 5.5 7.1 5.5 10a5.5 5.5 0 0 1-11 0c0-2.9 1.9-5.7 5.5-10z"/></svg></span><div class="g"><p class="t">Drink water</p><p class="s c">5 of 8</p><span class="bar"><i style="width:62%"></i></span></div><button type="button" class="add" data-of="8" data-at="5" aria-label="Add one to Drink water"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="row hab"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5c-2.2-1.5-4.8-1.8-8-1.5v13c3.2-.3 5.8 0 8 1.5 2.2-1.5 4.8-1.8 8-1.5V5c-3.2-.3-5.8 0-8 1.5zM12 6.5v13"/></svg></span><div class="g"><p class="t">Read 10 pages</p><p class="s c">4 of 10</p><span class="bar"><i style="width:40%"></i></span></div><button type="button" class="add" data-of="10" data-at="4" aria-label="Add one to Read 10 pages"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><p class="sec">Tasks</p><button type="button" class="row tk" aria-pressed="false"><span class="tick"></span><span class="g"><span class="t">Renew passport</span><span class="s">Paperwork</span></span></button><button type="button" class="row tk" aria-pressed="false"><span class="tick"></span><span class="g"><span class="t">Send the report</span><span class="s">Work</span></span></button><button type="button" class="row tk" aria-pressed="false"><span class="tick"></span><span class="g"><span class="t">Call the electrician</span><span class="s">Home</span></span></button><div class="row"><span class="tile"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7.5h14V20zM4 20h16M5 16c2.3 1.6 4.7-1.6 7 0s4.7-1.6 7 0M12 12.5V9M12 6.5v-1"/></svg></span><div class="g"><p class="t">Priya’s birthday</p><p class="s">turns 27 · Birthdays</p></div><span class="s"></span></div>
+<span class="fab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div class="tabs" aria-hidden="true"><span class="tab on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Today<b class=n>5</b></span><span class="tab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg>Upcoming</span><span class="tab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg>Lists</span></div></div></div><div class="phone side2" aria-hidden="true"><div class="scr">
+<div class="top"><div><p class="h">Groceries</p><p class="s">7 of 12 left</p></div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/></svg></div>
+<p class="sec">Vegetables</p><div class="row tk"><span class="tick"></span><div class="g"><p class="t">Tomatoes</p><p class="s">1 kg</p></div></div><div class="row tk" aria-pressed="true"><span class="tick"></span><div class="g"><p class="t">Onions</p><p class="s">2 kg</p></div></div><div class="row tk"><span class="tick"></span><div class="g"><p class="t">Coriander</p><p class="s">One bunch</p></div></div><p class="sec">Dairy</p><div class="row tk"><span class="tick"></span><div class="g"><p class="t">Milk</p><p class="s">2 packets</p></div></div><div class="row tk" aria-pressed="true"><span class="tick"></span><div class="g"><p class="t">Curd</p><p class="s">400 g</p></div></div><p class="sec">Other</p><div class="row tk"><span class="tick"></span><div class="g"><p class="t">Bread</p><p class="s">Brown</p></div></div><div class="row tk"><span class="tick"></span><div class="g"><p class="t">Tea</p><p class="s">250 g</p></div></div>
+<span class="fab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div class="tabs" aria-hidden="true"><span class="tab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Today<b class=n>5</b></span><span class="tab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/></svg>Upcoming</span><span class="tab on"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg>Lists</span></div></div></div></div>
+<i class="spot" data-stop></i>
+</article>
+<article class="app two">
+<div class="words">
+<p class="tag">In the works</p>
+<h3>A book reader you can talk to</h3>
+<p class="lead">Read a page. Then discuss it with the AI you already use.</p>
+<p class="small">An early idea, so it may look different.</p>
 </div>
-</div></section>
-
-<section class="band bring" id="work" aria-labelledby="h-work"><div class="wrap">
-<h2 id="h-work">Bring us something that nearly works</h2>
-<ul>
-<li><i class="slot"></i><h3>An app people start and don’t finish</h3><p>We find the screen where they stop, and make the rest of the way short.</p></li>
-<li><i class="slot"></i><h3>Answers that nobody can find</h3><p>We turn a pile of files into something you can ask, and it shows where each answer came from.</p></li>
-<li><i class="slot"></i><h3>Paperwork that eats the evening</h3><p>We hand the repeating part to a machine. The deciding part stays with you.</p></li>
-<li><i class="slot"></i><h3>A story that deserves a better telling</h3><p>We write, draw and film it, and say plainly when AI made the pictures.</p></li>
-</ul>
-<ol class="how">
-<li><i class="slot"></i><h3>We watch first</h3><p>We sit with someone who uses it, and look for the place where they sigh.</p></li>
-<li><i class="slot"></i><h3>We build the missing bit</h3><p>AI does the heavy part, so the time goes into the part that needs care.</p></li>
-<li><i class="slot"></i><h3>We stay until it fits</h3><p>A slow phone, a second language, a tired person. If it works there, it’s done.</p></li>
-</ol>
-</div></section>
-
-<section class="kasar" id="kasar" aria-labelledby="h-kasar">
-<div class="scene" id="scene">
-<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A footbridge with one plank missing. Kasar, in a dark coat, flat cap and wheat scarf, brings a red piece and lays it in the gap. Three people waiting on the far side walk across.">
-<rect width="1600" height="900" fill="var(--ground)"/><rect y="330" width="1600" height="380" fill="var(--mist)"/>
-<g id="far"><rect x="-40" y="470" width="150" height="240" fill="var(--bld)"/><rect x="150" y="400" width="110" height="310" fill="var(--bld)"/><rect x="300" y="500" width="170" height="210" fill="var(--bld)"/><rect x="520" y="440" width="96" height="270" fill="var(--bld)"/><rect x="640" y="520" width="120" height="190" fill="var(--bld)"/><rect x="1000" y="430" width="120" height="280" fill="var(--bld)"/><rect x="1150" y="520" width="170" height="190" fill="var(--bld)"/><rect x="1350" y="390" width="130" height="320" fill="var(--bld)"/><rect x="1500" y="480" width="160" height="230" fill="var(--bld)"/><rect x="180" y="430" width="24" height="34" fill="#EADBC8"/><rect x="215" y="430" width="24" height="34" fill="#EADBC8"/><rect x="180" y="490" width="24" height="34" fill="#EADBC8"/><rect x="330" y="530" width="24" height="34" fill="#EADBC8"/><rect x="545" y="470" width="24" height="34" fill="#EADBC8"/><rect x="1030" y="460" width="24" height="34" fill="#EADBC8"/><rect x="1070" y="460" width="24" height="34" fill="#EADBC8"/><rect x="1030" y="520" width="24" height="34" fill="#EADBC8"/><rect x="1190" y="550" width="24" height="34" fill="#EADBC8"/><rect x="1380" y="420" width="24" height="34" fill="#EADBC8"/><rect x="1425" y="480" width="24" height="34" fill="#EADBC8"/><rect x="20" y="500" width="24" height="34" fill="#EADBC8"/></g>
-<path id="light" d="M300 330H760L1240 710H780Z" fill="#EADBC8" style="opacity:var(--lamp)"/>
-<path d="M-20 520C400 640 1200 640 1620 520" stroke="var(--mass)" stroke-width="6" fill="none"/>
-<path d="M53 535V702M267 572V702M480 596V702M693 608V702M907 608V702M1120 596V702M1333 572V702M1547 535V702" stroke="var(--mass)" stroke-width="5"/>
-<rect x="4.0" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="110.7" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="217.4" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="324.1" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="430.8" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="537.5" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="644.2" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="857.6" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="964.3" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="1071.0" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="1177.7" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="1284.4" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="1391.1" y="702" width="98.7" height="34" fill="var(--mass)"/><rect x="1497.8" y="702" width="98.7" height="34" fill="var(--mass)"/>
-<rect y="800" width="1600" height="100" fill="var(--bld)"/><path d="M120 830H420M620 852H980M1140 826H1460M260 878H540" stroke="var(--fog)" stroke-width="5" stroke-linecap="round"/>
-<g class="folk" data-x="890" data-k="1.15" transform="translate(890 700) scale(1.15)"><path d="M-11 -30V-3M11 -30V-3" stroke="var(--legs)" stroke-width="10"></path><path d="M-15 -2H-5M7 -2H17" stroke="var(--legs)" stroke-width="6" stroke-linecap="round"></path><path d="M-25 -26C-27 -56 -25 -72 -23 -84A23 23 0 0 1 23 -84C25 -72 27 -56 25 -26Z" fill="#8C6F5B"></path><circle cx="8" cy="-146" r="9" fill="var(--locks)"></circle><circle cx="0" cy="-120" r="19" fill="#9A6A48"></circle><path d="M-20 -122A20 20 0 0 1 20 -122Q0 -134 -20 -122Z" fill="var(--locks)"></path><circle cx="-11" cy="-117" r="2.200" fill="#1B1F22"></circle><circle cx="-2" cy="-117" r="2.200" fill="#1B1F22"></circle><path d="M-10 -110q4 4 8 0" stroke="#1B1F22" stroke-width="1.800" fill="none" stroke-linecap="round"></path></g><g class="folk" data-x="944" data-k="0.85" transform="translate(944 700) scale(0.85)"><path d="M-11 -30V-3M11 -30V-3" stroke="var(--legs)" stroke-width="10"></path><path d="M-15 -2H-5M7 -2H17" stroke="var(--legs)" stroke-width="6" stroke-linecap="round"></path><path d="M-25 -26C-27 -56 -25 -72 -23 -84A23 23 0 0 1 23 -84C25 -72 27 -56 25 -26Z" fill="#D3B48F"></path><circle cx="0" cy="-120" r="19" fill="#B98558"></circle><path d="M-20 -122A20 20 0 0 1 20 -122Q0 -134 -20 -122Z" fill="#5A3B2A"></path><circle cx="-11" cy="-117" r="2.200" fill="#1B1F22"></circle><circle cx="-2" cy="-117" r="2.200" fill="#1B1F22"></circle><path d="M-10 -110q4 4 8 0" stroke="#1B1F22" stroke-width="1.800" fill="none" stroke-linecap="round"></path></g><g class="folk" data-x="1002" data-k="1.22" transform="translate(1002 700) scale(1.22)"><path d="M-11 -30V-3M11 -30V-3" stroke="var(--legs)" stroke-width="10"></path><path d="M-15 -2H-5M7 -2H17" stroke="var(--legs)" stroke-width="6" stroke-linecap="round"></path><path d="M-25 -26C-27 -56 -25 -72 -23 -84A23 23 0 0 1 23 -84C25 -72 27 -56 25 -26Z" fill="#7C8B8E"></path><path d="M-22 -92V-122A22 22 0 0 1 22 -122V-92Z" fill="#A9ACA9"></path><circle cx="0" cy="-120" r="19" fill="#7A5136"></circle><path d="M-20 -122A20 20 0 0 1 20 -122Q0 -134 -20 -122Z" fill="#A9ACA9"></path><circle cx="-11" cy="-117" r="2.200" fill="#1B1F22"></circle><circle cx="-2" cy="-117" r="2.200" fill="#1B1F22"></circle><path d="M-10 -110q4 4 8 0" stroke="#1B1F22" stroke-width="1.800" fill="none" stroke-linecap="round"></path></g><g id="who" transform="translate(540 700) scale(1.1)"><g id="p-carry" class="pose on"><path d="M-25 -54V-6M19 -54V-6" stroke="var(--sleeve)" stroke-width="18"></path><path d="M-31 -3H-15M13 -3H33" stroke="var(--coat)" stroke-width="13" stroke-linecap="round"></path><path d="M-50 -46C-53 -92 -50 -128 -46 -150A43 43 0 0 1 42 -150C46 -128 49 -92 46 -46Q-2 -38 -50 -46Z" fill="var(--coat)"></path><rect x="-43" y="-84" width="21" height="19" rx="3" transform="rotate(-6 -32 -74)" fill="var(--sleeve)"></rect><path d="M-45 -80L-41 -79M-46 -72L-42 -71M-37 -88L-36 -84M-29 -89L-28 -85M-24 -79L-20 -80M-23 -71L-19 -72" stroke="#D3B48F" stroke-width="2.200" stroke-linecap="round"></path><circle cx="-1" cy="-216" r="37" fill="#9A6A48"></circle><circle cx="-34" cy="-210" r="8" fill="#9A6A48"></circle><path d="M-34 -181C-18 -168 18 -168 33 -181L35 -164C18 -150 -20 -150 -37 -164Z" fill="#D3B48F"></path><path d="M-26 -164L-38 -128L-18 -124L-12 -156Z" fill="#D3B48F"></path><path d="M-36 -134L-19 -130" stroke="#5A3B2A" stroke-width="2.500"></path><path d="M-40 -222A39 39 0 0 1 37 -224Q50 -224 53 -217Q20 -215 -40 -219Z" fill="var(--coat)"></path><circle cx="11" cy="-207" r="4.200" fill="#1B1F22"></circle><circle cx="27" cy="-207" r="4.200" fill="#1B1F22"></circle><path d="M12 -194q8 6 16 0" stroke="#1B1F22" stroke-width="3" fill="none" stroke-linecap="round"></path><rect id="held" x="10" y="-140" width="58" height="58" fill="var(--piece)"></rect><path d="M-24 -138C-30 -100 -8 -80 26 -82" stroke="var(--sleeve)" stroke-width="17" fill="none" stroke-linecap="round"></path><circle cx="32" cy="-81" r="10" fill="#9A6A48"></circle></g><g id="p-reach" class="pose"><path d="M-25 -54V-6M19 -54V-6" stroke="var(--sleeve)" stroke-width="18"></path><path d="M-31 -3H-15M13 -3H33" stroke="var(--coat)" stroke-width="13" stroke-linecap="round"></path><path d="M-50 -46C-53 -92 -50 -128 -46 -150A43 43 0 0 1 42 -150C46 -128 49 -92 46 -46Q-2 -38 -50 -46Z" fill="var(--coat)"></path><rect x="-43" y="-84" width="21" height="19" rx="3" transform="rotate(-6 -32 -74)" fill="var(--sleeve)"></rect><path d="M-45 -80L-41 -79M-46 -72L-42 -71M-37 -88L-36 -84M-29 -89L-28 -85M-24 -79L-20 -80M-23 -71L-19 -72" stroke="#D3B48F" stroke-width="2.200" stroke-linecap="round"></path><circle cx="-1" cy="-216" r="37" fill="#9A6A48"></circle><circle cx="-34" cy="-210" r="8" fill="#9A6A48"></circle><path d="M-34 -181C-18 -168 18 -168 33 -181L35 -164C18 -150 -20 -150 -37 -164Z" fill="#D3B48F"></path><path d="M-26 -164L-38 -128L-18 -124L-12 -156Z" fill="#D3B48F"></path><path d="M-36 -134L-19 -130" stroke="#5A3B2A" stroke-width="2.500"></path><path d="M-40 -222A39 39 0 0 1 37 -224Q50 -224 53 -217Q20 -215 -40 -219Z" fill="var(--coat)"></path><circle cx="11" cy="-207" r="4.200" fill="#1B1F22"></circle><circle cx="27" cy="-207" r="4.200" fill="#1B1F22"></circle><path d="M12 -194q8 6 16 0" stroke="#1B1F22" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M20 -140C50 -146 72 -170 84 -196" stroke="var(--sleeve)" stroke-width="17" fill="none" stroke-linecap="round"></path><circle cx="89" cy="-203" r="10" fill="#9A6A48"></circle><path d="M-26 -138C-36 -116 -36 -100 -34 -84" stroke="var(--sleeve)" stroke-width="17" fill="none" stroke-linecap="round"></path><circle cx="-34" cy="-76" r="10" fill="#9A6A48"></circle></g><g id="p-done" class="pose"><path d="M-25 -54V-6M19 -54V-6" stroke="var(--sleeve)" stroke-width="18"></path><path d="M-31 -3H-15M13 -3H33" stroke="var(--coat)" stroke-width="13" stroke-linecap="round"></path><path d="M-50 -46C-53 -92 -50 -128 -46 -150A43 43 0 0 1 42 -150C46 -128 49 -92 46 -46Q-2 -38 -50 -46Z" fill="var(--coat)"></path><rect x="-43" y="-84" width="21" height="19" rx="3" transform="rotate(-6 -32 -74)" fill="var(--sleeve)"></rect><path d="M-45 -80L-41 -79M-46 -72L-42 -71M-37 -88L-36 -84M-29 -89L-28 -85M-24 -79L-20 -80M-23 -71L-19 -72" stroke="#D3B48F" stroke-width="2.200" stroke-linecap="round"></path><circle cx="-1" cy="-216" r="37" fill="#9A6A48"></circle><circle cx="-34" cy="-210" r="8" fill="#9A6A48"></circle><path d="M-34 -181C-18 -168 18 -168 33 -181L35 -164C18 -150 -20 -150 -37 -164Z" fill="#D3B48F"></path><path d="M-26 -164L-38 -128L-18 -124L-12 -156Z" fill="#D3B48F"></path><path d="M-36 -134L-19 -130" stroke="#5A3B2A" stroke-width="2.500"></path><path d="M-40 -222A39 39 0 0 1 37 -224Q50 -224 53 -217Q20 -215 -40 -219Z" fill="var(--coat)"></path><path d="M6 -207q5 -6 10 0M22 -207q5 -6 10 0" stroke="#1B1F22" stroke-width="3.500" fill="none" stroke-linecap="round"></path><path d="M12 -194q8 8 16 0" stroke="#1B1F22" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M-26 -138C-40 -118 -34 -98 -10 -92" stroke="var(--sleeve)" stroke-width="17" fill="none" stroke-linecap="round"></path><path d="M26 -138C38 -118 34 -98 12 -92" stroke="var(--sleeve)" stroke-width="17" fill="none" stroke-linecap="round"></path><circle cx="1" cy="-91" r="11" fill="#9A6A48"></circle></g></g>
-<rect id="plank" width="64" height="64" fill="var(--piece)" style="display:none"/></svg>
-<div class="said" id="stories">
-<h2 id="h-kasar">The bridge was almost finished.</h2>
-<ol>
-<li class="on">Everyone had got used to the long way round.</li>
-<li>Kasar had brought something. It didn’t fit the first time.</li>
-<li>Nobody clapped. They just crossed.</li>
-</ol>
+<div class="show">
+<div class="leaf">
+<p class="s">The Keeper’s Log, chapter 3</p>
+<p>The keeper wrote one line every night. Some nights it was only the weather. <mark>Years later, read in order, the lines added up to a life.</mark></p>
+<p>Nobody had asked for the log. It was never late, and it was never long.</p>
+<p>In the drawer below it lay forty more, each with the same plain cover.</p>
+<i class="ribbon" data-stop></i>
+</div>
+<div class="talk">
+<p class="you">Is this about writing, or about showing up?</p>
+<p class="ai"><b>Your AI</b>Showing up. No single line matters much. Going back to it every night does.</p>
 </div>
 </div>
+</article>
 </section>
 
-<section class="band series" aria-labelledby="h-series"><div class="wrap">
-<div>
-<h2 id="h-series">Stories with something to take home</h2>
-<p class="lead">Kasar (<span lang="mr">कसर</span>) means the little that’s still missing. It’s also the name of the one who turns up with it. We’re making short films like this one, and each leaves you with a small thing you can do today.</p>
-</div>
-<ul>
-<li><i class="slot"></i><h3>Kasar</h3><p>A town that nearly works, one repair at a time.</p></li>
-<li><i class="slot"></i><h3>One percent</h3><p>One helpful idea, explained in under a minute.</p></li>
-<li><i class="slot"></i><h3>Nearly</h3><p>Something real that almost works, and what the last bit would take.</p></li>
+<section class="band think" aria-labelledby="h-think">
+<h2 id="h-think"><span>Think this page is about the top 1%?</span> It is. You get there one percent at a <b class="nb">time<i class="stop" data-stop></i></b></h2>
+<ul class="three">
+<li><h3>Simple</h3><p>You should get it in five seconds.</p></li>
+<li><h3>Useful</h3><p>If it doesn’t help someone, we don’t make it.</p></li>
+<li><h3>Quiet</h3><p>We’d rather be useful than loud.</p></li>
 </ul>
-<p class="small" style="margin-top:32px">Kasar and the town are drawn with AI. People decide what stays.</p>
-</div></section>
+</section>
 
-<section class="band today" id="today" aria-labelledby="h-today"><div class="wrap">
-<div class="open" id="card">
-<h2 id="h-today" style="font-size:clamp(18px,1.6vw,22px);letter-spacing:0;line-height:1.4">One small thing for today</h2>
-<p id="thing">Text one person you’ve been meaning to.</p>
-<div class="act"><button type="button" class="btn" id="did">I did it</button><p id="sofar" aria-live="polite">Your first tile is waiting.</p></div>
-</div>
-<div>
-<div id="days" aria-hidden="true"></div>
-<p class="small" style="margin-top:16px">There’s a new one every day. Your tiles are kept in this browser and nowhere else.</p>
-</div>
-</div></section>
+<section class="band" id="lessons" aria-labelledby="h-less">
+<div class="side"><h2 id="h-less">Short lessons</h2>
+<p class="lead">One idea at a time, in plain words. The first ones are on the way.</p></div>
+<ul class="four">
+<li class="l1"><h3>AI</h3><p>Use it without the jargon.</p></li>
+<li class="l2"><h3>Tech</h3><p>How everyday things work.</p></li>
+<li class="l3"><h3>Money</h3><p>The basics nobody taught us.</p></li>
+<li class="l4"><h3>Habits</h3><p>Small changes that stay.</p><i class="spot" data-stop></i></li>
+</ul>
+<p class="follow" data-follow hidden></p>
+</section>
 
-<section class="band hello" id="hello" aria-labelledby="h-hello"><div class="wrap">
-<div class="end" id="end">
-<svg id="whole" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0H90V10H100V100H0Z" fill="var(--mass)"/></svg>
-<h2 id="h-hello">One percent better.<br>Every day.</h2>
-<button type="button" class="hear" id="hear">Hear the last piece go in</button>
-</div>
-<form id="form">
-<i class="slot last-slot"></i>
-<label for="words">What’s nearly working for you?</label>
-<textarea id="words" name="words" placeholder="Our booking page. People get to the last step and leave."></textarea>
-<button type="submit" class="btn" id="send" disabled>Write a line first</button>
-<p id="sent" aria-live="polite"></p>
-<p class="small">This opens your own email app with your words in it, ready to send. Or write to <a id="mail" href="mailto:theonepercent.tech@gmail.com">theonepercent.tech@gmail.com</a></p>
-</form>
-</div></section>
+<section class="band hello" id="contact" aria-labelledby="h-hi">
+<h2 id="h-hi">Say <b class="nb">hello<i class="stop" data-stop></i></b></h2>
+<p class="lead">Got an idea, a question or something that should be simpler?</p>
+<a class="mail" data-mail href="mailto:theonepercent.tech@gmail.com">theonepercent.tech@gmail.com</a>
+</section>
 </main>
 
 <footer><div class="wrap">
-<a class="logo" href="#main"><svg viewBox="0 0 108 108" aria-hidden="true"><path d="M0 8H76V32H100V108H0Z" fill="var(--ink)"/><rect x="84" width="24" height="24" fill="var(--piece)"/></svg><span>The One Percent</span></a>
-<p class="small">Built with AI, finished by people.<br>This page keeps no cookies and follows nobody.</p>
+<p class="small">The One Percent. One percent better. Every day. Made in India.</p>
+<ul class="links">
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="terms.html">Terms</a></li>
+</ul>
 </div></footer>
-<script src="js/tiles.js?v=5"></script>
-<script src="js/site.js?v=5"></script>
+<script src="js/blocks.js?v=10"></script>
+<script src="js/site.js?v=10"></script>
 </body>
 </html>

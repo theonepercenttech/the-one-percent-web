@@ -1,18 +1,7 @@
-# The One Percent
+# theonepercent.in
 
-The website of The One Percent. One percent better. Every day.
+The One Percent's homepage. Plain HTML, CSS and JavaScript, served by GitHub Pages.
 
-It's a plain static site: no build step, no server, no trackers. Open `index.html` through any local web server to run it, for example:
-
-```
-python3 -m http.server
-```
-
-- `index.html`: the page and its words
-- `css/site.css`: the look, by day and by night
-- `js/tiles.js`, `js/site.js`: the tiles, the red piece, Kasar's bridge and the message box
-- `sound/close.mp3`: the closing hum, played once at the end when Sound is on
-
-**Before launch:** remove `<meta name="robots" content="noindex">` from `index.html`. It keeps search engines away until the site is on its own address.
-
-The fonts are Archivo and Anek Devanagari, cut down to the letters this page uses, under the SIL Open Font License. Its text is in `fonts/`.
+- Social links and the email address: the first lines of `js/site.js`.
+- Look: `css/site.css`. After changing a file in `css` or `js`, raise the `?v=` number in the HTML pages.
+- `noindex` in each page keeps search engines out. Take it off at launch.
