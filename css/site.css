@@ -121,8 +121,8 @@ footer .wrap{border-top:1px solid #7D878B;padding-top:28px;display:flex;flex-wra
  .journey{display:block}
  .stage{height:42vh;height:42svh;background:var(--ground);z-index:2;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
  h1{font-size:clamp(33px,10.2vw,56px)}
- .step{display:block;min-height:112vh;padding-top:28px}
- .step:first-child{min-height:0;padding:16px 0 38vh}
+ .step{display:block;min-height:88vh;padding-top:28px}
+ .step:first-child{min-height:0;padding:16px 0 26vh}
  .step:first-child>div{gap:18px;padding:0}
  .step:last-child{min-height:72vh}
  .step>div{max-width:620px}
