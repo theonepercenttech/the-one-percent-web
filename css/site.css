@@ -119,13 +119,14 @@ footer .wrap{border-top:1px solid #7D878B;padding-top:28px;display:flex;flex-wra
  .logo{font-size:17px;gap:10px}.logo svg{width:34px;height:34px}
  nav .far{display:none}
  .journey{display:block}
- .stage{height:42vh;height:42svh;background:var(--ground);z-index:2;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
+ .stage{height:39vh;height:39svh;background:var(--ground);z-index:2;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
  h1{font-size:clamp(33px,10.2vw,56px)}
- .step{display:block;min-height:88vh;padding-top:28px}
+ .step{display:block;min-height:96vh;padding-top:20px}
  .step:first-child{min-height:0;padding:16px 0 26vh}
  .step:first-child>div{gap:18px;padding:0}
  .step:last-child{min-height:72vh}
  .step>div{max-width:620px}
+ .step:not(:first-child)>div{position:sticky;top:calc(var(--head) + 39vh + 20px);top:calc(var(--head) + 39svh + 20px)}   /* the words wait under the picture until its part is over */
  .msg .wrap,.today .wrap,.hello .wrap,.bring ul li,.how,.series ul{grid-template-columns:minmax(0,1fr)}
  .phone{min-height:0}
  .kasar{height:330vh}

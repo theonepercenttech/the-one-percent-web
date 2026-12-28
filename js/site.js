@@ -57,7 +57,7 @@ const read = () => {
   let sum = 0;
   steps.forEach((el, i) => {
     if (!i) return;
-    const r = el.getBoundingClientRect(), mid = (r.top + r.height / 2) / vh;
+    const r = el.getBoundingClientRect(), top = small ? el.parentNode.getBoundingClientRect().top + 20 : r.top, mid = (top + r.height / 2) / vh;
     sum += clamp((from - mid) / (from - to));
     want[i] = mid < settle;
   });
